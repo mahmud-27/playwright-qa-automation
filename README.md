@@ -69,6 +69,10 @@ playwright-qa/
 └── test-results/             # Test execution artifacts
 ```
 
+## Learning Resources
+
+- Prior Playwright practice: https://github.com/mahmud-27/Playwright_JavaScript — LinkedIn Learning exercise files used as reference while building this portfolio.
+
 ## Roadmap
 
 - Add reusable page objects and test utilities
