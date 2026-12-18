@@ -1,10 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
+import { TodoPage } from '../pages/todo-page';
 
 test('add a todo', async ({ page }) => {
-  await page.goto('https://demo.playwright.dev/todomvc/');
-
-  await page.getByPlaceholder('What needs to be done?').fill('Learn Playwright');
-  await page.getByPlaceholder('What needs to be done?').press('Enter');
-
-  await expect(page.getByText('Learn Playwright', { exact: true })).toHaveText('Learn Playwright');
+  const todoPage = new TodoPage(page);
+  await todoPage.goto();
+  await todoPage.addTodo('Learn Playwright');
+  await todoPage.expectTodoCount(1);
+  await todoPage.expectTodoText(0, 'Learn Playwright');
 });
