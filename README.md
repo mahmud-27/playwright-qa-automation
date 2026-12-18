@@ -13,6 +13,7 @@ Status: Active portfolio project, updated December 2026. UI testing only for now
 - Links and heading visibility
 - TodoMVC task creation using accessible locators
 - Cross-browser behavior across Chromium, Firefox, and WebKit
+- Completing, filtering, and clearing todos with getByRole and getByLabel locators
 
 ## Tech Stack
 
@@ -67,6 +68,7 @@ npx playwright show-report
 playwright-qa/
 ├── tests/
 │   ├── example.spec.ts       # Playwright documentation smoke tests
+│   ├── locators.spec.ts      # Role and label locator tests
 │   └── first-test.spec.ts    # TodoMVC task creation test
 ├── playwright.config.ts      # Playwright projects and test settings
 ├── package.json              # Project dependencies and metadata
