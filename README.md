@@ -3,7 +3,7 @@
 A professional end-to-end test automation project built with Playwright and TypeScript to demonstrate reliable, maintainable web application testing practices.
 
 ## Author
-Md Alim — QA Automation Engineer (Java, Selenium, Cucumber, Playwright, TypeScript)
+MD Alim — QA Automation Engineer (Java, Selenium, Cucumber, Playwright, TypeScript)
 LinkedIn: https://www.linkedin.com/in/md-alim/
 Status: Active portfolio project, updated December 2026. UI testing only for now; API tests are on the roadmap.
 
