@@ -1,5 +1,7 @@
 # Playwright QA Automation
 
+[![Playwright Tests](https://github.com/mahmud-27/playwright-qa-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/mahmud-27/playwright-qa-automation/actions/workflows/playwright.yml)
+
 Playwright + TypeScript end-to-end UI test automation portfolio by MD Alim.
 
 Author: MD Alim — QA Automation Engineer
@@ -23,6 +25,14 @@ SauceDemo (https://www.saucedemo.com/)
 - Menu navigation links and All Items return to products
 
 Total: 17 tests passing in Chromium. Cross-browser projects configured for Chromium, Firefox, and WebKit.
+
+## Test Results
+
+Latest local run: December 21, 2026
+- Chromium: 17 passed, 0 failed, 0 flaky, 0 skipped (5.4s)
+- TodoMVC: 5 tests
+- SauceDemo: 12 tests (login 4, cart 3, checkout 2, logout 1, menu 2)
+- Command: npx playwright test --project=chromium
 
 ## Tech Stack
 
