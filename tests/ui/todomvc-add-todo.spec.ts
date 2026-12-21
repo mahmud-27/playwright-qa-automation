@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { TodoMvcPage  } from '../pages/todomvc-page';
+import { TodoMvcPage  } from '../../pages/todomvc-page';
 
 test('add a todo', async ({ page }) => {
   const todoPage = new TodoMvcPage(page);

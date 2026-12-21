@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { TodoMvcPage } from '../pages/todomvc-page';
+import { TodoMvcPage } from '../../pages/todomvc-page';
 
 test.describe('TodoMVC with Page Object Model', () => {
   let todoPage: TodoMvcPage;

@@ -1,7 +1,7 @@
 import { test } from '@playwright/test';
-import { SauceDemoLoginPage } from '../pages/saucedemo-login-page';
-import { SauceDemoInventoryPage } from '../pages/saucedemo-inventory-page';
-import { SauceDemoCheckoutPage } from '../pages/saucedemo-checkout-page';
+import { SauceDemoLoginPage } from '../../pages/saucedemo-login-page';
+import { SauceDemoInventoryPage } from '../../pages/saucedemo-inventory-page';
+import { SauceDemoCheckoutPage } from '../../pages/saucedemo-checkout-page';
 
 test.beforeEach(async ({ page }) => {
   const loginPage = new SauceDemoLoginPage(page);

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { SauceDemoLoginPage } from '../pages/saucedemo-login-page';
-import { SauceDemoInventoryPage } from '../pages/saucedemo-inventory-page';
+import { SauceDemoLoginPage } from '../../pages/saucedemo-login-page';
+import { SauceDemoInventoryPage } from '../../pages/saucedemo-inventory-page';
 
 test('logout returns to login page', async ({ page }) => {
   const loginPage = new SauceDemoLoginPage(page);

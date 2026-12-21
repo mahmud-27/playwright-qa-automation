@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { TodoMvcPage } from '../pages/todomvc-page';
+import { TodoMvcPage } from '../../pages/todomvc-page';
 
 test.beforeEach(async ({ page }) => {
   const todoPage = new TodoMvcPage(page);
