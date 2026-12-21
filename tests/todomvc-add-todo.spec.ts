@@ -1,8 +1,8 @@
 import { test } from '@playwright/test';
-import { TodoPage } from '../pages/todo-page';
+import { TodoMvcPage  } from '../pages/todomvc-page';
 
 test('add a todo', async ({ page }) => {
-  const todoPage = new TodoPage(page);
+  const todoPage = new TodoMvcPage(page);
   await todoPage.goto();
   await todoPage.addTodo('Learn Playwright');
   await todoPage.expectTodoCount(1);

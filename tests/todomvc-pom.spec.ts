@@ -1,11 +1,11 @@
 import { test } from '@playwright/test';
-import { TodoPage } from '../pages/todo-page';
+import { TodoMvcPage } from '../pages/todomvc-page';
 
 test.describe('TodoMVC with Page Object Model', () => {
-  let todoPage: TodoPage;
+  let todoPage: TodoMvcPage;
 
   test.beforeEach(async ({ page }) => {
-    todoPage = new TodoPage(page);
+    todoPage = new TodoMvcPage(page);
     await todoPage.goto();
   });
 

@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 
-export class TodoPage {
+export class TodoMvcPage {
   readonly page: Page;
   readonly newTodo: Locator;
   readonly todoItems: Locator;
