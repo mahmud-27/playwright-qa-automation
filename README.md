@@ -2,97 +2,127 @@
 
 [![Playwright Tests](https://github.com/mahmud-27/playwright-qa-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/mahmud-27/playwright-qa-automation/actions/workflows/playwright.yml)
 
-Playwright + TypeScript end-to-end UI test automation portfolio by MD Alim.
+Playwright + TypeScript UI and API test automation portfolio by MD Alim.
 
 Author: MD Alim — QA Automation Engineer
 LinkedIn: https://www.linkedin.com/in/md-alim/
-Status: Active portfolio project, updated December 2026. UI testing only for now; API tests are on the roadmap.
+Status: Active portfolio project, updated December 2026. UI and API testing.
 
 ## What It Tests
 
-TodoMVC (https://demo.playwright.dev/todomvc/)
+### UI Tests (20 tests)
+
+TodoMVC (https://demo.playwright.dev/todomvc/) — 5 tests
 - Add a todo with accessible locators
 - Complete one todo and filter to active
 - Mark all complete and clear completed
 - Page Object Model tests for add/complete and filtering
 
-SauceDemo (https://www.saucedemo.com/)
-- Valid login reaches Products page, with toHaveValue assertions
-- Wrong password, locked out user, and empty username validation errors
-- Add one item to cart, remove item, add multiple items with correct badge count
-- Complete checkout flow to "Thank you for your order!" and empty first name error
-- Logout returns to login page
-- Menu navigation links and All Items return to products
+SauceDemo (https://www.saucedemo.com/) — 15 tests
+- Login (4): valid login reaches Products page with toHaveValue assertions; wrong password, locked out user, and empty username validation errors
+- Cart (3): add one item to cart, remove item, add multiple items with correct badge count
+- Checkout (2): complete checkout flow to "Thank you for your order!" and empty first name error
+- Logout (1): logout returns to login page
+- Menu (2): menu navigation links and All Items return to products
+- Products (3): product sorting, product detail, and add to cart from product detail
 
-Total: 17 tests passing in Chromium. Cross-browser projects configured for Chromium, Firefox, and WebKit.
+Total UI: 20 tests.
+
+### API Tests (11 tests)
+
+JSONPlaceholder (https://jsonplaceholder.typicode.com/) — 11 tests
+- api-posts.spec.ts (8 tests): GET posts list, GET single post, POST create post, GET non-existent post returns 404, PUT update post, DELETE post, GET post comments, and GET the post's user
+- api-users.spec.ts (3 tests): GET all users (count 10), GET user posts, and GET user todos with completed todos verified
+
+Total API: 11 tests.
+
+Total: 31 tests (20 UI + 11 API) passing in Chromium. Cross-browser projects configured for Chromium, Firefox, and WebKit.
 
 ## Test Results
 
 Latest local run: December 21, 2026
-- Chromium: 17 passed, 0 failed, 0 flaky, 0 skipped (5.4s)
-- TodoMVC: 5 tests
-- SauceDemo: 12 tests (login 4, cart 3, checkout 2, logout 1, menu 2)
-- Command: npx playwright test --project=chromium
+- Chromium: 31 passed, 0 failed (7.3s)
+- UI: 20 tests
+- API: 11 tests
+- Command: `npx playwright test --project=chromium`
 
 ## Tech Stack
-
 - Playwright
 - TypeScript
 - GitHub Copilot
 - GitHub Actions
 
 ## Prerequisites
-
-- Node.js 22 or later
+- Node.js 22 or later (Node 22+)
 - npm
 
 ## Setup
-
 ```powershell
 npm install
 npx playwright install
 ```
 
 ## Running Tests
-
 ```powershell
+# Run all tests (all configured browsers)
+npx playwright test
+
+# Run Chromium only
 npx playwright test --project=chromium
-npx playwright test tests/saucedemo-login.spec.ts --project=chromium
+
+# Run a single UI test file
+npx playwright test tests/ui/saucedemo-login.spec.ts --project=chromium
+
+# Run a single API test file
+npx playwright test tests/api/api-posts.spec.ts --project=chromium
+
+# Headed mode (see the browser)
+npx playwright test --headed
+
+# Interactive UI mode
+npx playwright test --ui
+
+# View HTML report
 npx playwright show-report
 ```
 
 ## Project Structure
-
-```
+```text
 playwright-qa-automation/
-  pages/
-    todomvc-page.ts
-    saucedemo-login-page.ts
-    saucedemo-inventory-page.ts
-    saucedemo-checkout-page.ts
-  tests/
-    todomvc-add-todo.spec.ts
-    todomvc-locators.spec.ts
-    todomvc-pom.spec.ts
-    saucedemo-login.spec.ts
-    saucedemo-cart.spec.ts
-    saucedemo-checkout.spec.ts
-    saucedemo-logout.spec.ts
-    saucedemo-menu.spec.ts
-  .github/workflows/playwright.yml
-  playwright.config.ts
-  package.json
-  README.md
+|-- pages/                  # Page Object Model classes (4 files)
+|   |-- TodoPage.ts
+|   |-- SauceLoginPage.ts
+|   |-- SauceInventoryPage.ts
+|   `-- SauceCartPage.ts
+|-- tests/
+|   |-- ui/                 # UI tests (9 files: 3 TodoMVC + 6 SauceDemo)
+|   |   |-- todomvc.spec.ts
+|   |   |-- todomvc-pom.spec.ts
+|   |   |-- todomvc-filter-pom.spec.ts
+|   |   |-- saucedemo-login.spec.ts
+|   |   |-- saucedemo-cart.spec.ts
+|   |   |-- saucedemo-checkout.spec.ts
+|   |   |-- saucedemo-logout.spec.ts
+|   |   |-- saucedemo-menu.spec.ts
+|   |   `-- saucedemo-products.spec.ts
+|   `-- api/                # API tests (2 files)
+|       |-- api-posts.spec.ts
+|       `-- api-users.spec.ts
+|-- .github/workflows/playwright.yml
+|-- playwright.config.ts
+|-- package.json
+`-- README.md
 ```
+
+- `pages/` — 4 files: TodoPage, SauceLoginPage, SauceInventoryPage, SauceCartPage
+- `tests/ui/` — 9 files: 3 TodoMVC files and 6 SauceDemo files (login, cart, checkout, logout, menu, products)
+- `tests/api/` — 2 files: api-posts.spec.ts and api-users.spec.ts
 
 ## Learning Resources
-
-Prior Playwright practice: https://github.com/mahmud-27/Playwright_JavaScript
+This project builds on my earlier Playwright learning repository: https://github.com/mahmud-27/playwright-learning
 
 ## Roadmap
-
-- Add API tests with Playwright request fixture
-- Add storage state login reuse and .env configuration
-- Expand test data and sorting/product detail coverage
-- Add Claude Code with Playwright MCP for AI-assisted test generation and failure analysis
-- Accessibility checks and mobile projects
+- Authentication reuse with storage state and credentials via .env
+- Test data expansion
+- Claude Code MCP
+- Accessibility and mobile testing
