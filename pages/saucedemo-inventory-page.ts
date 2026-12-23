@@ -28,7 +28,9 @@ export class SauceDemoInventoryPage {
   }
   async logout() {
     await this.page.locator('#react-burger-menu-btn').click();
-    await this.page.locator('[data-test="logout-sidebar-link"]').click();
+    const logoutLink = this.page.locator('[data-test="logout-sidebar-link"]');
+    await expect(logoutLink).toBeVisible();
+    await logoutLink.click();
   }
 
   async openMenu() {
@@ -45,7 +47,9 @@ export class SauceDemoInventoryPage {
   }
 
   async openProduct(productName: string) {
-    await this.page.getByText(productName, { exact: true }).click();
+    const product = this.page.getByText(productName, { exact: true });
+    await product.scrollIntoViewIfNeeded();
+    await product.click();
   }
 
   async expectProductDetail(productName: string) {
@@ -62,6 +66,8 @@ export class SauceDemoInventoryPage {
   async resetAppState() {
     await this.openMenu();
     await this.page.locator('[data-test="reset-sidebar-link"]').click();
+    await this.page.locator('#react-burger-cross-btn').click();
+    await expect(this.page.locator('[data-test="reset-sidebar-link"]')).toBeHidden();
   }
 }
 
