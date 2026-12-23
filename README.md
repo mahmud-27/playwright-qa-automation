@@ -6,7 +6,7 @@ Playwright + TypeScript UI and API test automation portfolio by MD Alim.
 
 Author: MD Alim — QA Automation Engineer
 LinkedIn: https://www.linkedin.com/in/md-alim/
-Status: Active portfolio project, updated December 23, 2026. 45 tests (31 UI + 14 API), including data-driven login, checkout, and sort tests, with cross-browser and mobile testing in GitHub Actions.
+Status: Active portfolio project, updated December 23, 2026. 45 tests (31 UI + 14 API), including data-driven login, checkout, and sort tests, with cross-browser and mobile testing in GitHub Actions. Data-driven breakdown: login 4, checkout 3, sort 4.
 
 ## What It Tests
 
