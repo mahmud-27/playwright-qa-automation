@@ -6,7 +6,7 @@ Playwright + TypeScript UI and API test automation portfolio by MD Alim.
 
 Author: MD Alim — QA Automation Engineer
 LinkedIn: https://www.linkedin.com/in/md-alim/
-Status: Active portfolio project, updated December 2026. UI and API testing.
+Status: Active portfolio project, updated December 23, 2026. 34 tests (20 UI + 14 API), with cross-browser and mobile testing in GitHub Actions.
 
 ## What It Tests
 
@@ -28,23 +28,30 @@ SauceDemo (https://www.saucedemo.com/) — 15 tests
 
 Total UI: 20 tests.
 
-### API Tests (11 tests)
+### API Tests (14 tests)
 
-JSONPlaceholder (https://jsonplaceholder.typicode.com/) — 11 tests
+JSONPlaceholder (https://jsonplaceholder.typicode.com/) — 14 tests
 - api-posts.spec.ts (8 tests): GET posts list, GET single post, POST create post, GET non-existent post returns 404, PUT update post, DELETE post, GET post comments, and GET the post's user
 - api-users.spec.ts (3 tests): GET all users (count 10), GET user posts, and GET user todos with completed todos verified
+- api-comments.spec.ts (3 tests): comments API tests
 
-Total API: 11 tests.
+Total API: 14 tests.
 
-Total: 31 tests (20 UI + 11 API) passing in Chromium. Cross-browser projects configured for Chromium, Firefox, and WebKit.
+Total: 34 tests (20 UI + 14 API) passing. Cross-browser UI testing on Chromium, Firefox, and WebKit (20 UI tests each), plus Mobile Chrome (34 tests) and Mobile Safari (34 tests). Screenshot, video, and trace are captured on failure. GitHub Actions runs a parallel CI matrix of 5 projects: chromium, firefox, webkit, Mobile Chrome, and Mobile Safari.
 
 ## Test Results
 
-Latest local run: December 21, 2026
-- Chromium: 31 passed, 0 failed (7.3s)
+Latest run: December 23, 2026 — GitHub Actions parallel CI matrix (5 projects), all passed.
+- Total: 34 tests (20 UI + 14 API)
+- Chromium: 20 UI tests passed
+- Firefox: 20 UI tests passed
+- WebKit: 20 UI tests passed
+- Mobile Chrome: 34 tests passed
+- Mobile Safari: 34 tests passed
+- Screenshot, video, and trace captured on failure
 - UI: 20 tests
-- API: 11 tests
-- Command: `npx playwright test --project=chromium`
+- API: 14 tests
+- Command: `npx playwright test`
 
 ## Tech Stack
 - Playwright
@@ -69,6 +76,12 @@ npx playwright test
 
 # Run Chromium only
 npx playwright test --project=chromium
+
+# Run cross-browser UI projects
+npx playwright test --project=chromium --project=firefox --project=webkit
+
+# Run mobile projects
+npx playwright test --project="Mobile Chrome" --project="Mobile Safari"
 
 # Run a single UI test file
 npx playwright test tests/ui/saucedemo-login.spec.ts --project=chromium
@@ -105,9 +118,10 @@ playwright-qa-automation/
 |   |   |-- saucedemo-logout.spec.ts
 |   |   |-- saucedemo-menu.spec.ts
 |   |   `-- saucedemo-products.spec.ts
-|   `-- api/                # API tests (2 files)
+|   `-- api/                # API tests (3 files)
 |       |-- api-posts.spec.ts
-|       `-- api-users.spec.ts
+|       |-- api-users.spec.ts
+        `-- api-comments.spec.ts
 |-- .github/workflows/playwright.yml
 |-- playwright.config.ts
 |-- package.json
@@ -116,7 +130,7 @@ playwright-qa-automation/
 
 - `pages/` — 4 files: TodoPage, SauceLoginPage, SauceInventoryPage, SauceCartPage
 - `tests/ui/` — 9 files: 3 TodoMVC files and 6 SauceDemo files (login, cart, checkout, logout, menu, products)
-- `tests/api/` — 2 files: api-posts.spec.ts and api-users.spec.ts
+- `tests/api/` — 3 files: api-posts.spec.ts, api-users.spec.ts, and api-comments.spec.ts
 
 ## Learning Resources
 This project builds on my earlier Playwright learning repository: https://github.com/mahmud-27/playwright-learning
@@ -125,4 +139,4 @@ This project builds on my earlier Playwright learning repository: https://github
 - Authentication reuse with storage state and credentials via .env
 - Test data expansion
 - Claude Code MCP
-- Accessibility and mobile testing
+- Accessibility testing
