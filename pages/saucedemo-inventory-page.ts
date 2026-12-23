@@ -69,6 +69,19 @@ export class SauceDemoInventoryPage {
     await this.page.locator('#react-burger-cross-btn').click();
     await expect(this.page.locator('[data-test="reset-sidebar-link"]')).toBeHidden();
   }
+
+  async goToCart() {
+    await this.page.locator('.shopping_cart_link').click();
+  }
+
+  async sortBy(value: string) {
+  await this.page.locator('[data-test="product-sort-container"]').selectOption(value);
+}
+
+async getAllProductNames(): Promise<string[]> {
+  return this.page.locator('.inventory_item_name').allTextContents();
+}
+
 }
 
 
